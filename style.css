@@ -1,0 +1,299 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;700;900&display=swap');
+
+:root {
+    --accent-games: #ff3e3e;
+    --accent-dogs: #ffcc00;
+    --accent-jokes: #a3a6ff;
+    --accent-weather: #00d1ff;
+    --accent-users: #ffffff;
+    
+    --bg-black: #000000;
+    --text-white: #ffffff;
+    --text-muted: rgba(255, 255, 255, 0.4);
+    
+    --font-hero: 'Bebas Neue', cursice;
+    --font-main: 'Montserrat', sans-serif;
+    
+    --transition-slow: 0.8s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+}
+
+body {
+    background-color: var(--bg-black);
+    color: var(--text-white);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+}
+
+/* Sidebar Dots Navigation */
+.nav-dots {
+    position: fixed;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--text-muted);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dot.active {
+    background: white;
+    border-color: white;
+    transform: scale(1.3);
+}
+
+/* Section Base */
+section {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding: 80px;
+    scroll-snap-align: start;
+    overflow: hidden;
+}
+
+.section-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-hero);
+    font-size: 40vw;
+    line-height: 0.8;
+    color: rgba(255, 255, 255, 0.03);
+    z-index: 0;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.content-layer {
+    position: relative;
+    z-index: 10;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+h2.hero-title {
+    font-family: var(--font-hero);
+    font-size: 12rem;
+    line-height: 0.9;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: var(--transition-slow);
+}
+
+.reveal h2.hero-title {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.sub-tag {
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* Action Button */
+.btn-cinematic {
+    background: none;
+    border: 2px solid white;
+    color: white;
+    padding: 15px 40px;
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 40px;
+}
+
+.btn-cinematic:hover {
+    background: white;
+    color: black;
+}
+
+/* Games Section */
+#section-games { background: radial-gradient(circle at right, #1a0a0a, #000); }
+#section-games h2 { color: var(--accent-games); }
+
+.horizontal-gallery {
+    display: flex;
+    gap: 30px;
+    overflow-x: auto;
+    padding: 40px 0;
+    scrollbar-width: none;
+}
+
+.horizontal-gallery::-webkit-scrollbar { display: none; }
+
+.game-card {
+    min-width: 450px;
+    height: 300px;
+    background: #111;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    transition: 0.5s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+.game-card:hover {
+    transform: scale(1.05);
+    z-index: 20;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+.game-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+}
+
+.game-card-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+}
+
+/* Dogs Section */
+#section-dogs { background: radial-gradient(circle at left, #1a1500, #000); }
+#section-dogs h2 { color: var(--accent-dogs); }
+
+.dog-viewport {
+    display: flex;
+    gap: 60px;
+    align-items: center;
+}
+
+.dog-frame {
+    width: 600px;
+    height: 600px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: #050505;
+    position: relative;
+}
+
+.dog-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dog-data h3 {
+    font-family: var(--font-hero);
+    font-size: 6rem;
+    margin-bottom: 20px;
+}
+
+/* Jokes Section */
+#section-jokes { background: #000; text-align: center; }
+#section-jokes .content-layer { max-width: 1000px; }
+#section-jokes h2 { color: var(--accent-jokes); }
+
+.joke-container {
+    margin-top: 60px;
+    min-height: 200px;
+}
+
+.setup-text { font-size: 2.5rem; font-weight: 700; margin-bottom: 30px; }
+.punchline-text { font-size: 2rem; color: var(--accent-jokes); opacity: 0; transition: 0.5s; }
+.punchline-text.visible { opacity: 1; }
+
+/* Weather Section */
+#section-weather { background: radial-gradient(circle at top right, #001a1a, #000); }
+
+.weather-hero {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+}
+
+.big-temp { font-size: 15rem; font-weight: 900; line-height: 1; }
+.weather-unit { font-size: 5rem; color: var(--accent-weather); }
+
+/* User Section */
+#section-users { background: #000; }
+
+.user-cinematic {
+    display: flex;
+    gap: 80px;
+    align-items: center;
+}
+
+.user-portrait {
+    width: 400px;
+    height: 500px;
+    grayscale: 100%;
+    transition: 0.8s;
+}
+
+.user-portrait:hover { grayscale: 0%; }
+
+.user-portrait img { width: 100%; height: 100%; object-fit: cover; }
+
+/* HUD / Toast */
+#toast-container {
+    position: fixed;
+    bottom: 40px;
+    left: 40px;
+    z-index: 2000;
+}
+
+.toast {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 10px 20px;
+    border-left: 2px solid white;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.skeleton { background: #111; animation: pulse 2s infinite; }
+@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+/* Mobile */
+@media (max-width: 1024px) {
+    section { padding: 40px; }
+    h2.hero-title { font-size: 6rem; }
+    .big-temp { font-size: 8rem; }
+    .game-card { min-width: 300px; height: 200px; }
+    .dog-frame { width: 300px; height: 300px; }
+    .user-cinematic { flex-direction: column; gap: 40px; }
+}

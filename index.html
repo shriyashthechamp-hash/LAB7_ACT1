@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API PLAYGROUND // IMMERSIVE EXPERIENCE</title>
+    <meta name="description" content="A cinematic, immersive exploration of public APIs. Discover, laugh, and survive through data.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Sidebar Dots -->
+    <div class="nav-dots">
+        <div class="dot active" onclick="scrollToSection('section-games')"></div>
+        <div class="dot" onclick="scrollToSection('section-dogs')"></div>
+        <div class="dot" onclick="scrollToSection('section-jokes')"></div>
+        <div class="dot" onclick="scrollToSection('section-weather')"></div>
+        <div class="dot" onclick="scrollToSection('section-users')"></div>
+    </div>
+
+    <!-- 1. PLAY (Games Explorer) -->
+    <section id="section-games" class="reveal">
+        <div class="section-bg-text">PLAY</div>
+        <div class="content-layer">
+            <span class="sub-tag">01 // THE ARENA</span>
+            <h2 class="hero-title">DISCOVER<br>THE NEXT LEVEL</h2>
+            <div class="horizontal-gallery" id="games-container">
+                <!-- Skeleton Loader -->
+                <div class="game-card skeleton"></div>
+                <div class="game-card skeleton"></div>
+                <div class="game-card skeleton"></div>
+            </div>
+            <button class="btn-cinematic" onclick="getGames()">FETCH CATALOG</button>
+        </div>
+    </section>
+
+    <!-- 2. EXPLORE (Dog Finder) -->
+    <section id="section-dogs">
+        <div class="section-bg-text">DOGS</div>
+        <div class="content-layer">
+            <span class="sub-tag">02 // CANINE ARCHIVE</span>
+            <h2 class="hero-title">BEYOND<br>THE SPECIES</h2>
+            
+            <div class="dog-viewport">
+                <div class="dog-frame" id="dog-preview">
+                    <!-- Dynamic Image -->
+                </div>
+                <div class="dog-data">
+                    <h3 id="dog-breed-display">---</h3>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="dog-search-input" placeholder="ENTER BREED..." style="background: none; border: none; border-bottom: 2px solid rgba(255,255,255,0.2); color: white; padding: 10px 0; font-family: var(--font-main); outline: none; width: 250px;">
+                        <button class="btn-cinematic" style="margin:0; padding: 10px 25px;" onclick="getDog()">FETCH</button>
+                    </div>
+                    <button class="btn-cinematic" style="border-color: var(--text-muted); color: var(--text-muted); font-size: 0.7rem;" onclick="copyDogUrl()" id="copy-dog-btn" disabled>COPY SOURCE URL</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. LAUGH (Joke Lab) -->
+    <section id="section-jokes">
+        <div class="section-bg-text">LAUGH</div>
+        <div class="content-layer">
+            <span class="sub-tag">03 // THE VOID</span>
+            <h2 class="hero-title">EMBRACE<br>THE ABSURD</h2>
+            
+            <div class="joke-container">
+                <p class="setup-text" id="joke-setup">ARE YOU READY TO LAUGH?</p>
+                <p class="punchline-text" id="joke-punchline"></p>
+            </div>
+            
+            <button class="btn-cinematic" onclick="getJoke()">GENERATE WIT</button>
+        </div>
+    </section>
+
+    <!-- 4. SURVIVE (Weather Hub) -->
+    <section id="section-weather">
+        <div class="section-bg-text">CLOUD</div>
+        <div class="content-layer">
+            <span class="sub-tag">04 // ATMOSPHERE</span>
+            <h2 class="hero-title">READ THE<br>HORIZON</h2>
+            
+            <div class="weather-hero">
+                <p class="big-temp" id="dash-temp">--</p>
+                <p class="weather-unit">°C</p>
+                <div style="margin-left: 40px;">
+                    <p id="dash-condition" style="letter-spacing: 5px; font-weight: 700;">---</p>
+                    <p id="dash-wind" style="color: var(--text-muted);">-- KM/H WIND</p>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 20px; align-items: center; margin-top: 40px;">
+                <input type="text" id="weather-search" value="London" style="background: none; border: none; border-bottom: 2px solid rgba(255,255,255,0.2); color: white; padding: 10px 0; font-family: var(--font-main); outline: none; width: 200px;">
+                <button class="btn-cinematic" style="margin: 0;" onclick="getWeather()">LOCATE</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. DISCOVER (Expert Directory) -->
+    <section id="section-users">
+        <div class="section-bg-text">USER</div>
+        <div class="content-layer">
+            <span class="sub-tag">05 // IDENTITY</span>
+            <h2 class="hero-title">MEET THE<br>ARCHITECTS</h2>
+            
+            <div class="user-cinematic" id="user-profile">
+                <div class="user-portrait">
+                    <img id="dash-user-avatar" src="https://via.placeholder.com/400x500" alt="Profile">
+                </div>
+                <div class="user-details">
+                    <p class="sub-tag" id="dash-user-location" style="margin-bottom: 5px;">---</p>
+                    <h3 id="dash-user-name" style="font-family: var(--font-hero); font-size: 8rem; line-height: 0.9; margin-bottom: 20px;">---</h3>
+                    <p id="dash-user-email" style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 40px;">---</p>
+                    <button class="btn-cinematic" onclick="getUser()">NEXT IDENTITY</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
